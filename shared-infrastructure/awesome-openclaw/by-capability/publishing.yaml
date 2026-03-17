@@ -1,0 +1,17 @@
+# 内容发布能力
+- name: wenyan-cli
+  type: cli-tool
+  source: /tmp/node_modules/.bin/wenyan
+  usage: 公众号文章发布
+  config:
+    theme: lapis
+    highlight: solarized-light
+  verified: 2026-03-17
+
+- name: 奇点信源公众号
+  type: platform
+  app_id: wxc969551852881f37
+  focus: AI/科技
+  format_header: "**奇点信源报道 | 编辑：小火子**"
+  format_footer: "参考链接 ≤5"
+  verified: 2026-03-17

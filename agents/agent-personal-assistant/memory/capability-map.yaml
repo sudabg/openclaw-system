@@ -1,0 +1,32 @@
+# 能力图谱：小火子
+
+core_capabilities:
+  feishu:
+    - IM 消息读写
+    - 云文档 CRUD
+    - 多维表格管理
+    - 日历日程
+    - 文档/Wiki 搜索
+    - 用户/群组信息查询
+
+  content:
+    - 公众号文章写作（奇点信源格式）
+    - Markdown 文档生成
+    - AI 画图
+
+  system:
+    - 配置优化（token 精简）
+    - 文件管理
+    - Shell 命令执行
+    - Git 操作
+    - 记忆管理
+
+  network:
+    - 网页搜索/抓取
+    - 代理管理（按需）
+
+learning_capabilities:
+  - 技能扩展（SKILL.md 驱动）
+  - 子 Agent 孵化
+  - 自我评估（Git diff）
+  - 配置反思

@@ -1,0 +1,22 @@
+# 开发能力
+- name: GitHub CLI (gh)
+  type: cli-tool
+  usage: GitHub 操作
+  auth_method: token-based
+  sandbox_note: 部分命令需用 curl 替代
+  verified: 2026-03-17
+
+- name: npm 国内镜像
+  type: config
+  registry: registry.npmmirror.com
+  note: NPM_CONFIG_PREFIX 会覆盖 .npmrc
+  verified: 2026-03-17
+
+- name: Agent Reach
+  type: cli-tool
+  path: ~/.local/bin/agent-reach
+  components: [GitHub, YouTube, B站, RSS, 微信公众号, 微博MCP]
+  commands:
+    status: agent-reach doctor
+    health: agent-reach watch
+  verified: 2026-03-17

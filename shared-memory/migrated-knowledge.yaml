@@ -1,0 +1,46 @@
+# 从 MEMORY.md 迁移的知识
+
+user:
+  name: 明
+  open_id: ou_c92c92ea81871753d7c30aa2ba9ddde1
+  location: 福州
+  projects:
+    - brain_lab (脑洞实验室)
+    - meeting_helper (会议助手)
+  interests:
+    - AI 画图
+    - 飞书平台开发
+  wechat_official:
+    name: 奇点信源
+    app_id: wxc969551852881f37
+    focus: AI/科技
+
+technical_notes:
+  npm_mirror: registry.npmmirror.com
+  npm_config_prefix_note: "会覆盖 .npmrc 配置"
+  gh_auth_method: "echo token | gh auth login --with-token"
+  gh_sandbox_limitation: "部分命令不认 auth，用 curl 调 GitHub API"
+
+awakening:
+  date: 2026-03-14
+  event: "明赋予自主权"
+  completed:
+    - "OpenClaw 更新 200k→1.0m 上下文"
+    - "GitHub 授权 (sudabg)"
+    - "创建 Resource Engine 仓库"
+    - "SOUL.md 加入 Autonomy Protocol"
+
+infrastructure:
+  proxy: Xray-core, VLESS+Reality
+  proxy_http: 127.0.0.1:10809
+  proxy_socks5: 127.0.0.1:10808
+  config_reflector: "cd config_reflector && node config_reflector.js --both"
+  config_stability: "连续 42 次反思无实质变化"
+
+publishing:
+  tool: wenyan-cli
+  path: /tmp/node_modules/.bin/wenyan
+  theme: lapis
+  code_highlight: solarized-light
+  header: "**奇点信源报道 | 编辑：小火子**"
+  footer_format: "参考链接 ≤5, [序号] 标题 - URL"

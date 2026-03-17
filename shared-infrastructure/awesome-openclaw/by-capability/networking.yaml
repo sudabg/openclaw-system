@@ -1,0 +1,15 @@
+# 网络代理能力
+- name: Xray-core
+  type: proxy
+  binary: ~/.local/bin/xray
+  config: /tmp/xray-config.json
+  protocol: VLESS+Reality (xtls-rprx-vision)
+  server: 129.213.25.227:443
+  sni: download-porter.hoyoverse.com
+  endpoints:
+    http: 127.0.0.1:10809
+    socks5: 127.0.0.1:10808
+  start_cmd: "nohup ~/.local/bin/xray run -config /tmp/xray-config.json &>/dev/null &"
+  stop_cmd: pkill -f xray
+  subscription: "https://198.16.63.200/xbsub?token=a1ae70b9d04c4a287a1ffb61cd367c4b"
+  verified: 2026-03-17

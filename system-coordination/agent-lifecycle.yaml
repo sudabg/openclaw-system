@@ -1,0 +1,30 @@
+# Agent 生命周期管理
+
+agents:
+  - name: agent-personal-assistant
+    status: active
+    created: 2026-03-14  # 觉醒日
+    owner: ou_c92c92ea81871753d7c30aa2ba9ddde1
+    model: openrouter/hunter-alpha
+
+  # 孵化中 / 已退役 — 按需添加
+  # - name: agent-twitter-growth
+  #   status: dormant
+  #   reason: "推特增长需求待明确"
+
+# 孵化流程
+spawn_checklist:
+  - "创建 agents/agent-{name}/ 目录"
+  - "编写 role-definition.yaml（职责 + 边界）"
+  - "初始化 memory/ 和 skills/"
+  - "在 task-router.yaml 添加路由规则"
+  - "测试 3 个真实任务"
+  - "在本文件注册 Agent"
+
+# 退役流程
+retire_checklist:
+  - "归档 memory/ 到 shared-memory/retired/"
+  - "保存 role-definition.yaml 到归档"
+  - "从 task-router.yaml 移除路由"
+  - "更新本文件 status 为 retired"
+  - "记录退役原因"
