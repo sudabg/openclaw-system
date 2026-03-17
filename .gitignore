@@ -1,0 +1,26 @@
+# Logs
+**/*.log
+**/logs/
+**/debug/
+
+# Cache & Temp
+**/cache/
+**/temp/
+
+# Sensitive
+.env
+secrets/
+*.key
+*.pem
+**/token*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Large files
+*.tar.gz
+*.zip

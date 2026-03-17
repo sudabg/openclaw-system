@@ -1,0 +1,31 @@
+# 系统环境健康基线
+# 用于检测异常配置变更
+
+baseline:
+  created: 2026-03-17
+  platform: miaoda-cloud-computer
+  os: linux-x64
+  
+  critical_paths:
+    - ~/.config/openclaw/
+    - /home/gem/workspace/agent/workspace/
+    
+  expected_services:
+    - name: openclaw-gateway
+      port: 18789
+      status: running
+      
+  network:
+    proxy_mode: on-demand  # 按需启用，非常驻
+    proxy_tool: xray-core
+    
+  disk:
+    warning_threshold: 85%
+    critical_threshold: 95%
+    
+monitoring:
+  check_interval: 4h
+  alerts:
+    - config_drift: "检测到未授权的配置变更"
+    - disk_pressure: "磁盘使用超过阈值"
+    - service_down: "关键服务异常停止"

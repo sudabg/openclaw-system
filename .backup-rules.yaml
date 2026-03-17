@@ -1,0 +1,35 @@
+# 必备份清单 (Git 追踪范围)
+
+core_assets:
+  - shared-infrastructure/awesome-openclaw/
+  - shared-infrastructure/shared-skills/
+  - shared-infrastructure/environmental-health/
+  - agents/*/role-definition.yaml
+  - agents/*/skills/
+  - agents/*/memory/long-term/
+  - agents/*/memory/capability-map.yaml
+  - agents/*/performance-log/
+  - system-coordination/task-router.yaml
+  - system-coordination/agent-lifecycle.yaml
+
+incremental:
+  - agents/*/self-reviews/
+  - system-coordination/dashboard/
+
+excluded:
+  - agents/*/logs/debug/
+  - agents/*/cache/
+  - agents/*/temp/
+  - "**/*.log"
+  - .env
+  - secrets/
+
+git_hooks:
+  pre_commit:
+    - script: check-file-size.sh
+      desc: "阻止 >1MB 文件提交"
+    - script: check-secrets.sh
+      desc: "扫描敏感信息泄漏"
+  post_commit:
+    - script: generate-diff-summary.sh
+      desc: "生成当日变化摘要"

@@ -1,0 +1,29 @@
+# 任务路由规则
+
+# 当前阶段：单 Agent 模式
+# 所有任务由 agent-personal-assistant 处理
+# 多 Agent 路由将在孵化新 Agent 后启用
+
+routing:
+  default: agent-personal-assistant
+
+  # 未来路由示例（按需启用）
+  # rules:
+  #   - match:
+  #       keywords: ["twitter", "推特", "发帖"]
+  #     route: agent-twitter-growth
+  #   - match:
+  #       keywords: ["求职", "job", "简历"]
+  #     route: agent-job-scout
+
+lifecycle:
+  spawn:
+    trigger: "当某类任务重复出现 ≥3 次/周，且与现有 Agent 职责差异大时"
+    process: "创建 role-definition.yaml → 分配 skills → 初始化 memory → 测试 → 激活"
+  retire:
+    trigger: "连续 7 天无任务或被替代"
+    process: "归档 memory → 保存 role-definition → 标记 retired"
+
+collaboration:
+  pattern: "sequential"  # sequential | parallel | pipeline
+  # 当前无需协作，单 Agent 全权处理
